@@ -173,6 +173,26 @@
 <li><p>What is probability that you roll a 2 or smaller?</p></li>
 <li><p>If you roll the dice <strong>10 times</strong> and calculate the mean of these 10 rolls, what is the probability that the mean of 10 rolls is 2 or smaller? <span style="color:green;">(Note: equivalently, this is the probability that the <strong>sum</strong> of 10 rolls is 20 or smaller.)</span></p></li>
 </ol>
+<details>
+<summary>
+Show solution
+</summary>
+<p>For the normal score in the review question:</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4314586</code></pre>
+</div>
+</div>
+<p>The probability is approximately 0.4315.</p>
+<p>For one roll of the biased die, add the probabilities of rolling 1 or 2: <span class="math inline">\(0.41 + 0.25 = 0.66\)</span>.</p>
+<p>For the mean of 10 rolls, the Central Limit Theorem gives a sampling-distribution mean of 2.24 and standard error <span class="math inline">\(1.39 / \sqrt{10}\)</span>:</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2925313</code></pre>
+</div>
+</div>
+<p>The probability is approximately 0.2925. This is a normal approximation to the sampling distribution of the mean.</p>
+</details>
 </section>
 <section id="ses-example" class="slide level2 scrollable">
 <h2>SES example</h2>
@@ -188,6 +208,30 @@
 <ol start="3" type="1">
 <li>If you take a random sample of <strong>100 students</strong> and calculate the sample mean of these students, what is the probability that this sample mean is below 20?</li>
 </ol>
+<details>
+<summary>
+Show solution
+</summary>
+<ol type="1">
+<li>Based on the <a href="https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule">68-95-99.7 rule</a>, a plus minus 2 standard deviations from the mean covers 95% of the data. Therefore, the range is <span class="math inline">\(18 \pm 2 \times 7\)</span>, which is 4 to 32.</li>
+<li>For one student:</li>
+</ol>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6124515</code></pre>
+</div>
+</div>
+<p>The probability is approximately 0.6125.</p>
+<ol start="3" type="1">
+<li>For the mean of 100 students, the standard error is <span class="math inline">\(7 / \sqrt{100}\)</span>:</li>
+</ol>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.9978626</code></pre>
+</div>
+</div>
+<p>The probability is approximately 0.9979.</p>
+</details>
 </section>
 <section id="birth-month-example" class="slide level2 scrollable">
 <h2>Birth month example</h2>
@@ -203,20 +247,54 @@
 <ol start="3" type="1">
 <li>If you take a random sample of <strong>100 people</strong> and calculate the average birth month of them, what is the probability that the average is &gt;= 9?</li>
 </ol>
-<p><br></p>
+<details>
+<summary>
+Show solution
+</summary>
+<p>Assume months are equally likely from 1 to 12. The mean is 6.5 and the population SD is $ $.</p>
+<ol type="1">
+<li><p>September through December are 4 of the 12 months, so the probability is <span class="math inline">\(4/12 = 0.3333\)</span>.</p></li>
+<li><p>For the mean of 5 people, the Central Limit Theorem approximation has standard error <span class="math inline">\(\sqrt{143/12} / \sqrt{5}\)</span>:</p></li>
+</ol>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.05268058</code></pre>
+</div>
+</div>
+<p>The probability is approximately 0.0527.</p>
+<ol start="3" type="1">
+<li>For the mean of 100 people:</li>
+</ol>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.207123e-13</code></pre>
+</div>
+</div>
+<p>The probability is approximately <span class="math inline">\(2.21 \times 10^{-13}\)</span>, effectively zero. These are normal approximations to the sampling distributions of the means.</p>
+</details>
 </section>
 <section id="your-own-example" class="slide level2 scrollable">
 <h2>Your own example</h2>
-<p>Consider the distribution of <span class="blank"></span>.</p>
-<p>Suppose the average for the entire population is <span class="blank"></span> and the SD is <span class="blank"></span>.</p>
+<p>Consider the distribution of dog weights. Suppose the average weight for all dogs is 30 lbs and the SD is 10 lbs.</p>
 <ol type="1">
-<li>If you randomly select a <span class="blank"></span>, what is the probability that <span class="blank"></span>?</li>
+<li><p>If you randomly select a dog, what is the probability that its weight is less than 25 lbs?</p></li>
+<li><p>If you take a random sample of <strong>50 dogs</strong> and calculate the average weight of them, what is the probability that the sample mean is less than 25 lbs?</p></li>
 </ol>
-<p><br></p>
-<ol start="2" type="1">
-<li>If you take a random sample of 50 <span class="blank"></span> and calculate the sample mean of them, what is the probability that the sample mean is <span class="blank"></span>?</li>
+<details>
+<summary>
+Show solution
+</summary>
+<ol type="1">
+<li><p>Unknown, since we do not know the shape of the distribution.</p></li>
+<li></li>
 </ol>
-<p><br></p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.000203476</code></pre>
+</div>
+</div>
+<p>The probability is approximately 0.0002.</p>
+</details>
 </section>
 <section id="just-a-fun-picture" class="slide level2">
 <h2>Just a fun picture</h2>
@@ -456,6 +534,44 @@
         ]
       });
     </script>
+    
+    <script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
+    </script>
+
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

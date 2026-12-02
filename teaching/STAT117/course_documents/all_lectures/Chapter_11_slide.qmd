@@ -343,7 +343,7 @@ Now: we compare TWO means of two variables from the population, and the two vari
 <details>
 <summary>NELS data screenshot</summary>
 
-| `achrdc10` | `achrdg12` |
+| `achrdg10` | `achrdg12` |
 |--:|--:|
 | 41.49 | 52.56 |
 | 48.70 | 53.12 |
@@ -427,8 +427,8 @@ The [young people survey](https://www.kaggle.com/datasets/miroslavsabo/young-peo
 |:--|:--|:--|--:|--:|--:|--:|--:|--:|--:|
 | Shopping | Celebrities | Student's *t* | 22.44 | 1005.00 | < .001 | 0.92 | 0.04 | 0.84 | 1.00 |
 | Mathematics | Physics | Student's *t* | 7.38 | 1003.00 | < .001 | 0.27 | 0.04 | 0.20 | 0.34 |
-|  | Funwithfriends | Student's *t* | -45.00 | 1002.00 | < .001 | -2.22 | 0.05 | -2.32 | -2.12 |
-|  | Law | Student's *t* | 1.44 | 1005.00 | .149 | 0.08 | 0.06 | -0.03 | 0.19 |
+| Mathematics | Funwithfriends | Student's *t* | -45.00 | 1002.00 | < .001 | -2.22 | 0.05 | -2.32 | -2.12 |
+| Mathematics | Law | Student's *t* | 1.44 | 1005.00 | .149 | 0.08 | 0.06 | -0.03 | 0.19 |
 
 : Paired Samples T-Test {#tbl-paired-samples-t-test}
 

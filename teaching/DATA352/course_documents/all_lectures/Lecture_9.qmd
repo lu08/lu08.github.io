@@ -325,3 +325,5 @@ When the prior and posterior belong to the same distribution family (beta distri
 In more complicated scenarios, conjugate priors do not exist or are not sufficient. 
 
 The posterior can be difficult to solve mathematically...and we turn to **Markov chain Monte Carlo (MCMC)** to approximate the posterior!
+
+# MCMC

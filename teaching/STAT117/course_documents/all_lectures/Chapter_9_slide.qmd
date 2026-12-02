@@ -65,6 +65,28 @@ Now, suppose you roll a **biased** dice that has the following probabilities:
 
 2. If you roll the dice **10 times** and calculate the mean of these 10 rolls, what is the probability that the mean of 10 rolls is 2 or smaller? [(Note: equivalently, this is the probability that the **sum** of 10 rolls is 20 or smaller.)]{style="color:green;"}
 
+<details>
+<summary>Show solution</summary>
+
+For the normal score in the review question:
+
+```{r}
+pnorm(2, mean = 2.24, sd = 1.39)
+```
+
+The probability is approximately 0.4315.
+
+For one roll of the biased die, add the probabilities of rolling 1 or 2: $0.41 + 0.25 = 0.66$.
+
+For the mean of 10 rolls, the Central Limit Theorem gives a sampling-distribution mean of 2.24 and standard error $1.39 / \sqrt{10}$:
+
+```{r}
+pnorm(2, mean = 2.24, sd = 1.39 / sqrt(10))
+```
+
+The probability is approximately 0.2925. This is a normal approximation to the sampling distribution of the mean.
+
+</details>
 
 ## SES example
 
@@ -80,6 +102,27 @@ Suppose the average SES of all U.S. students is 18, with a SD of 7.  In addition
 
 3. If you take a random sample of **100 students** and calculate the sample mean of these students, what is the probability that this sample mean is below 20?
 
+<details>
+<summary>Show solution</summary>
+
+1. Based on the [68-95-99.7 rule](https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule), a plus minus 2 standard deviations from the mean covers 95% of the data. Therefore, the range is $18 \pm 2 \times 7$, which is 4 to 32.
+2. For one student:
+
+```{r}
+pnorm(20, mean = 18, sd = 7)
+```
+
+The probability is approximately 0.6125.
+
+3. For the mean of 100 students, the standard error is $7 / \sqrt{100}$:
+
+```{r}
+pnorm(20, mean = 18, sd = 7 / sqrt(100))
+```
+
+The probability is approximately 0.9979.
+
+</details>
 
 
 ## Birth month example
@@ -90,33 +133,60 @@ We represent birth month by numbers (ex: March = 3).  We can also calculate the 
 
 <br>
 
-
-
 2. If you take a random sample of **5 people** and calculate the average birth month of them, what is the probability that the average is >= 9?
 
 <br>
 
-
-
 3. If you take a random sample of **100 people** and calculate the average birth month of them, what is the probability that the average is >= 9?
 
-<br>
+<details>
+<summary>Show solution</summary>
+
+Assume months are equally likely from 1 to 12. The mean is 6.5 and the population SD is $ \approx 3.452$.
+
+1. September through December are 4 of the 12 months, so the probability is $4/12 = 0.3333$.
+
+2. For the mean of 5 people, the Central Limit Theorem approximation has standard error $\sqrt{143/12} / \sqrt{5}$:
+
+```{r}
+1- pnorm(9, mean = 6.5, sd = 3.452 / sqrt(5))
+```
+
+The probability is approximately 0.0527.
+
+3. For the mean of 100 people:
+
+```{r}
+1- pnorm(9, mean = 6.5, sd = 3.452 / sqrt(100))
+```
+
+The probability is approximately $2.21 \times 10^{-13}$, effectively zero. These are normal approximations to the sampling distributions of the means.
+
+</details>
 
 ## Your own example
 
-Consider the distribution of []{.blank}.  
+Consider the distribution of dog weights. Suppose the average weight for all dogs is 30 lbs and the SD is 10 lbs.
 
-Suppose the average for the entire population is []{.blank} and the SD is []{.blank}.
+1. If you randomly select a dog, what is the probability that its weight is less than 25 lbs?
+
+2. If you take a random sample of **50 dogs** and calculate the average weight of them, what is the probability that the sample mean is less than 25 lbs?
+
+<details>
+<summary>Show solution</summary>
+
+1. Unknown, since we do not know the shape of the distribution. 
 
 
-1. If you randomly select a []{.blank}, what is the probability that []{.blank}?
+2.
+```{r}
+pnorm(25, mean = 30, sd = 10 / sqrt(50))
+```
 
-<br>
+The probability is approximately 0.0002.
 
-2. If you take a random sample of 50 []{.blank} and calculate the sample mean of them, what is the probability that the sample mean is []{.blank}?
 
-<br>
-
+</details>
 
 ## Just a fun picture
 
