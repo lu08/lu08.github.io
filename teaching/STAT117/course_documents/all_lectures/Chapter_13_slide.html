@@ -201,11 +201,11 @@
   <h1 class="title">Chapter 13: Analysis of Variance (ANOVA)</h1>
   <p class="subtitle">STAT117: Introduction to Statistics</p>
 </section>
-<section id="review-of-descriptive-and-inferential-statistics" class="slide level2">
-<h2>Review of descriptive and inferential statistics</h2>
+<section id="descriptive-and-inferential-statistics" class="slide level2">
+<h2>Descriptive and inferential statistics</h2>
 <p><strong>Among participants in the NELS dataset:</strong> Is there a relationship between socioeconomic status (<code>SES</code>) and types of high school programs (<code>HSPROG</code>: rigorous academic (R), academic (A), some vocational(V), other (O))?</p>
 <p><br> <br> <br> <br></p>
-<p>Is the mean difference of <code>SES</code> between <strong>Academic</strong> and <strong>Vocational</strong> schools due to random chance? Or, can we generalize this difference to the population?</p>
+<p>Is the mean difference of <code>SES</code> between <strong>Academic</strong> and <strong>Vocational</strong> schools due to random chance? Can we generalize this difference to the population?</p>
 </section>
 <section id="anova-overview" class="slide level2">
 <h2>ANOVA: overview</h2>
@@ -273,6 +273,7 @@
 <summary>
 show table
 </summary>
+<div style="zoom: 0.6;">
 <div id="tbl-tukey-post-hoc-ses" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tukey-post-hoc-ses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -368,13 +369,13 @@ Table&nbsp;1: Tukey Post-Hoc Test - ses
 </div>
 </figure>
 </div>
+</div>
 <p><em>Note.</em> * p &lt; .05, ** p &lt; .01, *** p &lt; .001</p>
 </details>
 </section>
 <section id="effect-size" class="slide level2">
 <h2>2. Effect size</h2>
-<p>Effect size is measured by eta-squared (<span class="math inline">\(\eta²\)</span>) or multiple R-squared (<span class="math inline">\(R²\)</span>), which are equivalent in the case of one-way ANOVA.</p>
-<p>To obtain this value:</p>
+<p>Effect size is measured by <span style="color: red;">eta-squared (<span class="math inline">\(\eta²\)</span>) or multiple R-squared (<span class="math inline">\(R²\)</span>)</span>, which are equivalent in the case of one-way ANOVA. To obtain this value:</p>
 <ul>
 <li><p>Option 1: under Analyses -&gt; ANOVA, select ANOVA rather than one-way ANOVA. Put <code>SES</code> as the dependent variable and <code>HSPROG</code> as the fixed factors, and check eta-squared (<span class="math inline">\(\eta²\)</span>) under Effect Size.</p></li>
 <li><p>Option 2: In <strong>Rj Editor</strong>, run the following code to obtain multiple R-squared.</p></li>
@@ -393,13 +394,13 @@ Table&nbsp;1: Tukey Post-Hoc Test - ses
 </section>
 <section id="exercise" class="slide level2 scrollable">
 <h2>Exercise</h2>
-<p>Using the <a href="../../../../dataset/NBAPlayers2024.csv">NBAPlayers2024</a> dataset, conduct a one-way ANOVA to determine whether mean field-goal percentage (<code>FGPct</code>) differs among players at the five positions (<code>Pos</code>: PG, SG, SF, PF, and C).</p>
+<p>(<a href="../../../../dataset/NBAplayers2024.csv">NBAPlayers2024</a> dataset) Conduct a one-way ANOVA to determine whether the field-goal percentage (<code>FGPct</code>) differs by position (<code>Pos</code>: PG, SG, SF, PF, and C), among NBA players, on average.</p>
 <ol type="a">
-<li><p>Evaluate the tenability of the normality assumption within each position group, or indicate why the assumption is not an issue for this analysis.</p></li>
-<li><p>Use Levene’s test to evaluate the tenability of the homogeneity of variance assumption.</p></li>
-<li><p>According to the ANOVA results, does mean field-goal percentage differ by position among the players included in this dataset?</p></li>
+<li><p>Evaluate the normality assumption or indicate why the assumption is not an issue for this analysis.</p></li>
+<li><p>Evaluate the homogeneity of variance assumption.</p></li>
+<li><p>According to the ANOVA results, does the field-goal percentage differ by position among NBA players, on average?</p></li>
 <li><p>Report and interpret an appropriate measure of effect size, or indicate why it is inappropriate to do so.</p></li>
-<li><p>Conduct a post-hoc Tukey test and interpret the results, or indicate why it is inappropriate to do so.</p></li>
+<li><p>Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.</p></li>
 </ol>
 <blockquote>
 <p>Comment: if you only care about NBA players in the 2024 NBA season, you don’t need to perform this analysis to obtain p-values, as you just need to describe the data (e.g., compare sample means across positions). This analysis is only relevant if you want to generalize beyond the 2024 season, and beyond the players in the dataset. In that case, the underlying assumption is that the players in the dataset are representative of the broader population of past and future NBA players.</p>

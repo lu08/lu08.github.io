@@ -23,7 +23,7 @@ editor_options:
 ---
 
 
-## Review of descriptive and inferential statistics
+## Descriptive and inferential statistics
 
 **Among participants in the NELS dataset:**   Is there a relationship between socioeconomic status (`SES`) and types of high school programs (`HSPROG`: rigorous academic (R), academic (A), some vocational(V), other (O))? 
 
@@ -32,7 +32,7 @@ editor_options:
 <br>
 <br>
 
-Is the mean difference of `SES` between **Academic** and **Vocational** schools due to random chance? Or, can we generalize this difference to the population?
+Is the mean difference of `SES` between **Academic** and **Vocational** schools due to random chance? Can we generalize this difference to the population?
 
 
 
@@ -112,6 +112,8 @@ Since the result is statistically significant (i.e., small p-value) and we have 
 <details>
 <summary>show table</summary>
 
+<div style="zoom: 0.6;">
+
 |                     |                  | Rigorous Academic | Academic | Some Vocational | Other |
 |:--------------------|:-----------------|------------------:|---------:|----------------:|------:|
 | Rigorous Academic  | Mean difference  |                 - |     0.20 |            3.19* |  1.53 |
@@ -125,6 +127,8 @@ Since the result is statistically significant (i.e., small p-value) and we have 
 
 : Tukey Post-Hoc Test - ses {#tbl-tukey-post-hoc-ses}
 
+</div>
+
 <em>Note.</em> * p &lt; .05, ** p &lt; .01, *** p &lt; .001
 
 </details>
@@ -133,9 +137,7 @@ Since the result is statistically significant (i.e., small p-value) and we have 
 
 ## 2. Effect size
 
-Effect size is measured by eta-squared ($\eta²$) or multiple R-squared ($R²$), which are equivalent in the case of one-way ANOVA.
-
-To obtain this value:
+Effect size is measured by [eta-squared ($\eta²$) or multiple R-squared ($R²$)]{style="color: red;"}, which are equivalent in the case of one-way ANOVA.  To obtain this value:
 
 - Option 1: under Analyses -> ANOVA, select ANOVA rather than one-way ANOVA. Put `SES` as the dependent variable and `HSPROG` as the fixed factors, and check eta-squared ($\eta²$) under Effect Size.
 
@@ -160,16 +162,16 @@ Interpretation:
 
 ## Exercise
 
-Using the [NBAPlayers2024](../../../../dataset/NBAPlayers2024.csv) dataset, conduct a one-way ANOVA to determine whether mean field-goal percentage (`FGPct`) differs among players at the five positions (`Pos`: PG, SG, SF, PF, and C).
+([NBAPlayers2024](../../../../dataset/NBAplayers2024.csv) dataset) Conduct a one-way ANOVA to determine whether the field-goal percentage (`FGPct`) differs by position (`Pos`: PG, SG, SF, PF, and C), among NBA players, on average.
 
-a) Evaluate the tenability of the normality assumption within each position group, or indicate why the assumption is not an issue for this analysis.
+a) Evaluate the normality assumption or indicate why the assumption is not an issue for this analysis.
 
-b) Use Levene’s test to evaluate the tenability of the homogeneity of variance assumption.
+b) Evaluate the homogeneity of variance assumption.
 
-c) According to the ANOVA results, does mean field-goal percentage differ by position among the players included in this dataset?
+c) According to the ANOVA results, does the field-goal percentage differ by position among NBA players, on average?
 
 d) Report and interpret an appropriate measure of effect size, or indicate why it is inappropriate to do so.
 
-e) Conduct a post-hoc Tukey test and interpret the results, or indicate why it is inappropriate to do so.
+e) Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.
 
 > Comment: if you only care about NBA players in the 2024 NBA season, you don't need to perform this analysis to obtain p-values, as you just need to describe the data (e.g., compare sample means across positions).  This analysis is only relevant if you want to generalize beyond the 2024 season, and beyond the players in the dataset.  In that case, the underlying assumption is that the players in the dataset are representative of the broader population of past and future NBA players.

@@ -11,20 +11,23 @@ format: html
 
 ## Tuesday, Dec 8 (in-person)
 
-We will go over Chapter 13 in class.  
+As a review and conceptual discussion on the material you should now be familiar with, we will go over [Introduction to Inferential Statistics](../../../../topics/Intro_to_Inferential.html){target="_blank"}.
+
+We will then go over Chapter 13 in class. Quiz on Thursday will be similar to the last example on the lecture slide, and you can find more examples in the Chapter 13 [homework](../../course_documents/homework/chapter_13.html){target="_blank"}.
 
 [Link to fullscreen](../../course_documents/all_lectures/Chapter_13_slide.html){target="_blank"}
 
 <iframe src="../../course_documents/all_lectures/Chapter_13_slide.html" width="100%" height="650px" style="border:none;"></iframe>
 
 
-As a review and fun discussion on the concepts you should now be familiar with, we will also go over [Introduction to Inferential Statistics](../../course_documents/all_lectures/Introduction_to_Inferential_Statistics.html){target="_blank"}.
 
 
 ## Thursday, Dec 10 (in-person)
 
-**Quiz 10 (ANOVA quiz)**.  This is a quiz that you cannot drop and it will count as 3% of your final course grade.  You can take the ANOVA portion on the final exam to improve your ANOVA quiz score.
+**Quiz 10 (ANOVA quiz)**.  This is a quiz that you cannot drop and it will count as 3% of your final course grade.  You can take the ANOVA portion on the final exam.  The highest of the two grades (quiz or ANOVA portion on final) will be used.
 
-I will also return Exam 3.  By the end of this week, your Moodle grades will be fully updated to reflect your final course grade, if you do not take the final exam.  We will discuss the final exam policy; feel free to reach out if you want suggestions about whether you should take the final.
+I will also return Exam 3.  By the end of this week, your Moodle grades will be fully updated to reflect your final course grade, *if you do not take the final exam*.  We will discuss the final exam policy; feel free to reach out if you want suggestions about whether you should take the final.
 
-Please submit a quick survey on Moodle (to be posted) to RSVP for the final exam - its only purpose is to help me determine how many copies to prepare. You CAN change your mind!
+Please submit a **quick survey** on Moodle (to be posted) to RSVP for the final exam - its only purpose is to help me determine how many copies to prepare. You CAN change your mind!
+
+By the end of this week: please submit the **course evaluation**; I will give you time in class to do it as well.  Thank you!

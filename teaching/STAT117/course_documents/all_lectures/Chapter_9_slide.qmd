@@ -70,7 +70,7 @@ Now, suppose you roll a **biased** dice that has the following probabilities:
 
 For the normal score in the review question:
 
-```{r}
+```r
 pnorm(2, mean = 2.24, sd = 1.39)
 ```
 
@@ -80,7 +80,7 @@ For one roll of the biased die, add the probabilities of rolling 1 or 2: $0.41 +
 
 For the mean of 10 rolls, the Central Limit Theorem gives a sampling-distribution mean of 2.24 and standard error $1.39 / \sqrt{10}$:
 
-```{r}
+```r
 pnorm(2, mean = 2.24, sd = 1.39 / sqrt(10))
 ```
 
@@ -108,7 +108,7 @@ Suppose the average SES of all U.S. students is 18, with a SD of 7.  In addition
 1. Based on the [68-95-99.7 rule](https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule), a plus minus 2 standard deviations from the mean covers 95% of the data. Therefore, the range is $18 \pm 2 \times 7$, which is 4 to 32.
 2. For one student:
 
-```{r}
+```r
 pnorm(20, mean = 18, sd = 7)
 ```
 
@@ -116,7 +116,7 @@ The probability is approximately 0.6125.
 
 3. For the mean of 100 students, the standard error is $7 / \sqrt{100}$:
 
-```{r}
+```r
 pnorm(20, mean = 18, sd = 7 / sqrt(100))
 ```
 
@@ -148,7 +148,7 @@ Assume months are equally likely from 1 to 12. The mean is 6.5 and the populatio
 
 2. For the mean of 5 people, the Central Limit Theorem approximation has standard error $\sqrt{143/12} / \sqrt{5}$:
 
-```{r}
+```r
 1- pnorm(9, mean = 6.5, sd = 3.452 / sqrt(5))
 ```
 
@@ -156,7 +156,7 @@ The probability is approximately 0.0527.
 
 3. For the mean of 100 people:
 
-```{r}
+```r
 1- pnorm(9, mean = 6.5, sd = 3.452 / sqrt(100))
 ```
 
@@ -179,7 +179,7 @@ Consider the distribution of dog weights. Suppose the average weight for all dog
 
 
 2.
-```{r}
+```r
 pnorm(25, mean = 30, sd = 10 / sqrt(50))
 ```
 

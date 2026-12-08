@@ -275,7 +275,7 @@ window.Quarto = {
 
 <section id="exercise-13.1" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-13.1">Exercise 13.1</h3>
-<p>Does average eighth-grade math achievement (<code>ACHMAT08</code>) of college-bound students who have always been at grade level vary by whether they are enrolled in a rigorous academic, academic, or vocational/other high school program (<code>HSPROG</code>)? Use <span class="math inline">\(\alpha = .05\)</span>.</p>
+<p>(NELS) Does average eighth-grade math achievement (<code>ACHMAT08</code>) of college-bound students who have always been at grade level vary by whether they are enrolled in a rigorous academic, academic, or vocational/other high school program (<code>HSPROG</code>)? Use <span class="math inline">\(\alpha = .05\)</span>.</p>
 <ol type="a">
 <li>Why is a one-way ANOVA appropriate for this question?</li>
 <li>Evaluate the normality assumption, or explain why a violation would not compromise the analysis.</li>
@@ -284,36 +284,36 @@ window.Quarto = {
 <li>What is the p-value associated with the one-way ANOVA?</li>
 <li>Use the p-value to determine whether the null hypothesis can be rejected.</li>
 <li>State the ANOVA results in context.</li>
-<li>Calculate and interpret <span class="math inline">\(R^2\)</span> as a measure of effect size.</li>
-<li>Are post-hoc tests necessary? If so, report and interpret the LSD and Tukey HSD results.</li>
+<li>Report and interpret an appropriate measure of effect size, or indicate why it is inappropriate to do so.</li>
+<li>Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.</li>
 </ol>
 <details>
 <summary>
 Show solution
 </summary>
 <ol type="a">
-<li>One-way ANOVA compares means of an interval-level variable across two or more independent groups. Here it compares math achievement across high-school program types.</li>
-<li>Skewness ratios for all program types are less than 2 in magnitude, so the normality assumption is tenable.</li>
-<li>Levene’s test supports homogeneity of variance, <span class="math inline">\(F(3, 496) = .78\)</span>, <span class="math inline">\(p = .51\)</span>.</li>
+<li>One-way ANOVA compares means of an interval-level variable across two or more independent groups. Here it compares math achievement across four high-school program types.</li>
+<li>Sample sizes for all four groups are sufficiently large (149, 279, 43, 29; all greater than 30, or close), so the normality assumption is not a major concern.</li>
+<li>Levene’s test supports homogeneity of variance, <span class="math inline">\(p = .505\)</span>.</li>
 <li><span class="math inline">\(H_0: \mu_{RA} = \mu_A = \mu_{SV} = \mu_O\)</span>; <span class="math inline">\(H_1\)</span>: not all population means are equal.</li>
-<li><span class="math inline">\(p &lt; .0005\)</span>.</li>
+<li>(Fisher’s) <span class="math inline">\(p &lt; .001\)</span>.</li>
 <li>Reject the null hypothesis.</li>
-<li>Average eighth-grade math achievement varies by high-school program type, <span class="math inline">\(F(3, 496) = 8.23\)</span>, <span class="math inline">\(p &lt; .0005\)</span>.</li>
+<li>Average eighth-grade math achievement does vary by high-school program type.</li>
 <li>Approximately 4.74% of the variance in eighth-grade math achievement is explained by high-school program type, a relatively small effect.</li>
-<li>Post-hoc tests are needed because the ANOVA is significant and compares more than two means. LSD indicates rigorous academic students score higher than students in all other programs, and academic students score higher than vocational/other students; vocational and other do not differ. Tukey HSD indicates rigorous academic students score higher than vocational and other students, but not academic students; academic students score higher than other students, but not vocational students. Tukey HSD is more conservative than LSD.</li>
+<li>Post-hoc testing is appropriate because the ANOVA is significant and compares more than two means. (Tukey) post-hoc test results indicate that rigorous academic students score higher, on average, than vocational and other students, but not academic students. Academic students score higher than other students, but not vocational students.</li>
 </ol>
 </details>
 <hr>
 </section>
 <section id="exercise-13.2" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-13.2">Exercise 13.2</h3>
-<p>Does eighth-grade self-concept (<code>SLFCNC08</code>) of college-bound students who have always been at grade level vary by whether they live in an urban, suburban, or rural setting (<code>URBAN</code>)? Use <span class="math inline">\(\alpha = .05\)</span>.</p>
+<p>(NELS) Does eighth-grade self-concept (<code>SLFCNC08</code>) of college-bound students who have always been at grade level vary by whether they live in an urban, suburban, or rural setting (<code>URBAN</code>)? Use <span class="math inline">\(\alpha = .05\)</span>.</p>
 <ol type="a">
 <li>Why choose a one-way ANOVA over an independent samples t-test?</li>
 <li>Evaluate the normality and homogeneity of variance assumptions, or explain why violations would not compromise the analysis.</li>
 <li>Conduct the ANOVA and interpret the results in context.</li>
-<li>Calculate and interpret <span class="math inline">\(R^2\)</span> as an effect size.</li>
-<li>Are post-hoc tests necessary? If so, report and interpret the LSD and Tukey HSD results.</li>
+<li>Report and interpret an appropriate measure of effect size, or indicate why it is inappropriate to do so.</li>
+<li>Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.</li>
 </ol>
 <details>
 <summary>
@@ -321,22 +321,22 @@ Show solution
 </summary>
 <ol type="a">
 <li>There are three independent urbanicity groups, so a one-way ANOVA is appropriate; an independent samples t-test compares only two groups.</li>
-<li>The group sizes are 123 urban, 215 suburban, and 162 rural. All exceed 30, so the ANOVA is robust to normality violations. Levene’s test supports equal variances, <span class="math inline">\(F(2, 497) = .45\)</span>, <span class="math inline">\(p = .64\)</span>.</li>
-<li>Mean eighth-grade self-concept varies by urbanicity, <span class="math inline">\(F(2, 497) = 3.79\)</span>, <span class="math inline">\(p = .02\)</span>.</li>
+<li>The group sizes are 123 urban, 215 suburban, and 162 rural. All exceed 30, so the ANOVA is robust to normality violations. Levene’s test supports equal variances, <span class="math inline">\(p = .637\)</span>.</li>
+<li>Mean eighth-grade self-concept varies by urbanicity, (Fisher’s) <span class="math inline">\(p = .023\)</span>.</li>
 <li>Urbanicity explains approximately 1.5% of the variance in eighth-grade self-concept, a small effect.</li>
-<li>Post-hoc tests are necessary. Both LSD and Tukey HSD find that students from urban environments have significantly higher self-concept than students from rural environments; no other pairwise differences are significant.</li>
+<li>Post-hoc testing is appropriate. Students from urban environments have significantly higher self-concept than students from rural environments, on average; no other pairwise differences are significant.</li>
 </ol>
 </details>
 <hr>
 </section>
 <section id="exercise-13.3" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-13.3">Exercise 13.3</h3>
-<p>Does twelfth-grade math achievement (<code>ACHMAT12</code>) of college-bound students who have always been at grade level vary by whether or not they ever tried cigarettes (<code>CIGARETT</code>)? Use <span class="math inline">\(\alpha = .05\)</span>.</p>
+<p>(NELS) Does twelfth-grade math achievement (<code>ACHMAT12</code>) of college-bound students who have always been at grade level vary by whether or not they ever tried cigarettes (<code>CIGARETT</code>)? Use <span class="math inline">\(\alpha = .05\)</span>.</p>
 <ol start="2" type="a">
 <li>Evaluate the underlying assumptions, or explain why violations would not compromise the analysis.</li>
 <li>Conduct the ANOVA and interpret the results in context.</li>
-<li>Calculate and interpret <span class="math inline">\(R^2\)</span> as a measure of effect size.</li>
-<li>Are post-hoc tests necessary? If so, report and interpret the LSD and Tukey HSD results.</li>
+<li>Report and interpret an appropriate measure of effect size, or indicate why it is inappropriate to do so.</li>
+<li>Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.</li>
 <li>Compare the ANOVA results to an independent samples t-test. Are they consistent, and is that expected?</li>
 </ol>
 <details>
@@ -344,52 +344,52 @@ Show solution
 Show solution
 </summary>
 <ol start="2" type="a">
-<li>Group sizes are 429 students who never smoked and 71 who tried cigarettes. These sizes make the ANOVA robust to normality violations. Levene’s test supports equal variances, <span class="math inline">\(F(1, 498) = .001\)</span>, <span class="math inline">\(p = .98\)</span>.</li>
-<li>Twelfth-grade math achievement differs by cigarette use, <span class="math inline">\(F(1, 498) = 18.53\)</span>, <span class="math inline">\(p &lt; .0005\)</span>.</li>
+<li>Group sizes are 429 students who never smoked and 71 who tried cigarettes. These sizes make the ANOVA robust to normality violations. Levene’s test supports equal variances, <span class="math inline">\(p = .98\)</span>.</li>
+<li>Twelfth-grade math achievement differs by cigarette use, (Fisher’s) <span class="math inline">\(p &lt; .001\)</span>.</li>
 <li>Cigarette use explains approximately 3.59% of the variance in math achievement, a relatively small effect.</li>
-<li>Post-hoc tests are not needed because there are only two groups. Students who never smoked (<span class="math inline">\(M = 57.51\)</span>, <span class="math inline">\(SD = 7.71\)</span>) scored significantly higher than students who had tried cigarettes (<span class="math inline">\(M = 53.24\)</span>, <span class="math inline">\(SD = 8.00\)</span>).</li>
-<li>The independent samples t-test gives the same conclusion: students who never smoked scored higher, <span class="math inline">\(t(498) = 4.31\)</span>, <span class="math inline">\(p &lt; .0005\)</span>. This is expected because a one-way ANOVA with two groups is mathematically equivalent to a two-tailed independent samples t-test.</li>
+<li>Post-hoc tests are not needed because there are only two groups. Students who never smoked (<span class="math inline">\(M = 57.5\)</span>, <span class="math inline">\(SD = 7.71\)</span>) scored significantly higher than students who had tried cigarettes (<span class="math inline">\(M = 53.2\)</span>, <span class="math inline">\(SD = 8.00\)</span>).</li>
+<li>The independent samples t-test gives the same conclusion: students who never smoked scored higher, <span class="math inline">\(t(498) = 4.31\)</span>, <span class="math inline">\(p &lt; .001\)</span>. This is expected because a one-way ANOVA with two groups is mathematically equivalent to a two-tailed independent samples t-test.</li>
 </ol>
 </details>
 <hr>
 </section>
 <section id="exercise-13.4" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-13.4">Exercise 13.4</h3>
-<p>Perform a one-way ANOVA to determine whether the number of math units taken (<code>UNITMATH</code>) by college-bound students who have always been at grade level varies by the highest degree they expect to earn (<code>EDEXPECT</code>). Do not create a Syntax file.</p>
+<p>(NELS) Perform a one-way ANOVA to determine whether the number of math units taken (<code>UNITMATH</code>) by college-bound students who have always been at grade level varies by the highest degree they expect to earn (<code>EDEXPECT</code>).</p>
 <ol start="2" type="a">
 <li>Evaluate the underlying assumptions, or explain why violations would not compromise the analysis.</li>
 <li>Conduct the ANOVA and interpret the results in context.</li>
-<li>Calculate and interpret <span class="math inline">\(R^2\)</span> as a measure of effect size.</li>
-<li>Are post-hoc tests necessary? If so, report and interpret the LSD and Tukey HSD results.</li>
+<li>Report and interpret an appropriate measure of effect size, or indicate why it is inappropriate to do so.</li>
+<li>Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.</li>
 </ol>
 <details>
 <summary>
 Show solution
 </summary>
 <ol start="2" type="a">
-<li>The group sizes are 48 (less than a college degree), 159 (bachelor’s), 190 (master’s), and 103 (terminal degree). All exceed 30, so the ANOVA is robust to normality violations. Levene’s test supports equal variances, <span class="math inline">\(F(3, 496) = .37\)</span>, <span class="math inline">\(p = .77\)</span>.</li>
-<li>The average number of math units varies by expected educational attainment, <span class="math inline">\(F(3, 496) = 15.70\)</span>, <span class="math inline">\(p &lt; .0005\)</span>.</li>
+<li>The group sizes are 48 (less than a college degree), 159 (bachelor’s), 190 (master’s), and 103 (terminal degree). All exceed 30, so the ANOVA is robust to normality violations. Levene’s test supports equal variances, <span class="math inline">\(p = .772\)</span>.</li>
+<li>The average number of math units varies by expected educational attainment, (Fisher’s) <span class="math inline">\(p &lt; .0005\)</span>.</li>
 <li>Expected educational attainment explains approximately 8.67% of the variance in math units, a moderate effect.</li>
-<li>Post-hoc tests are necessary. Both LSD and Tukey HSD find that students expecting less than a college degree take significantly fewer math units than every other group. Students expecting a bachelor’s degree take fewer units than the PhD group. LSD, but not Tukey HSD, also finds bachelor’s students take fewer units than master’s students. No other differences are significant.</li>
+<li>Post-hoc testing is appropriate. Students expecting less than a college degree take significantly fewer math units than every other group, on average. Students expecting a bachelor’s degree take fewer units than the terminal-degree group. No other differences are significant.</li>
 </ol>
 </details>
 <hr>
 </section>
 <section id="exercise-13.5" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-13.5">Exercise 13.5</h3>
-<p>Perform a one-way ANOVA to determine whether average daily attendance rates (<code>SCHATTRT</code>) at schools attended by college-bound students who have always been at grade level differ between students who have ever smoked cigarettes and those who have never smoked (<code>CIGARETT</code>).</p>
+<p>(NELS) Perform a one-way ANOVA to determine whether average daily attendance rates (<code>SCHATTRT</code>) at schools attended by college-bound students who have always been at grade level differ between students who have ever smoked cigarettes and those who have never smoked (<code>CIGARETT</code>).</p>
 <ol start="2" type="a">
 <li>Evaluate the underlying assumptions, or explain why violations would not compromise the analysis.</li>
 <li>Conduct the ANOVA and interpret the results in context.</li>
-<li>Are post-hoc tests necessary? If so, report and interpret the LSD and Tukey HSD results.</li>
+<li>Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.</li>
 </ol>
 <details>
 <summary>
 Show solution
 </summary>
 <ol start="2" type="a">
-<li>There are 359 students who never smoked and 58 who tried cigarettes. Both group sizes exceed 30, so the ANOVA is robust to normality violations. Levene’s test supports equal variances, <span class="math inline">\(F(1, 415) = 2.30\)</span>, <span class="math inline">\(p = .13\)</span>.</li>
-<li>The mean school attendance rate does not differ significantly between students who ever smoked (<span class="math inline">\(M = 94.12\)</span>, <span class="math inline">\(SD = 2.43\)</span>) and those who never smoked (<span class="math inline">\(M = 93.57\)</span>, <span class="math inline">\(SD = 4.96\)</span>), <span class="math inline">\(F(1, 415) = .68\)</span>, <span class="math inline">\(p = .41\)</span>.</li>
+<li>There are 359 students who never smoked and 58 who tried cigarettes. Both group sizes exceed 30, so the ANOVA is robust to normality violations. Levene’s test supports equal variances, (Fisher’s) <span class="math inline">\(p = .13\)</span>.</li>
+<li>The mean school attendance rate does not differ significantly between students who ever smoked (<span class="math inline">\(M = 94.12\)</span>, <span class="math inline">\(SD = 2.43\)</span>) and those who never smoked (<span class="math inline">\(M = 93.57\)</span>, <span class="math inline">\(SD = 4.96\)</span>), (Fisher’s) <span class="math inline">\(p = .411\)</span>.</li>
 <li>Post-hoc tests are not necessary because the ANOVA is not statistically significant.</li>
 </ol>
 </details>
@@ -397,7 +397,7 @@ Show solution
 </section>
 <section id="exercise-13.8" class="level3">
 <h3 class="anchored" data-anchor-id="exercise-13.8">Exercise 13.8</h3>
-<p>For each question based on the Learndis data set, select an appropriate statistical procedure from this list. For inferential purposes, consider the children in the data set to be a random sample of children attending public elementary school in a certain city who have been diagnosed with learning disabilities.</p>
+<p>(Learndis) Select an appropriate statistical procedure from this list. For inferential purposes, consider the children in the Learndis dataset to be a random sample of children attending public elementary school in a certain city who have been diagnosed with learning disabilities.</p>
 <ol type="1">
 <li>One-tailed, one-sample t-test</li>
 <li>Two-tailed, one-sample t-test</li>
