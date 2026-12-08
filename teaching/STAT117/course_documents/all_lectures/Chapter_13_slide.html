@@ -30,6 +30,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="Chapter_13_slide_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
   <link href="Chapter_13_slide_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -135,9 +201,209 @@
   <h1 class="title">Chapter 13: Analysis of Variance (ANOVA)</h1>
   <p class="subtitle">STAT117: Introduction to Statistics</p>
 </section>
-<section class="slide level2">
-
-<p>TO BE ADDED</p>
+<section id="review-of-descriptive-and-inferential-statistics" class="slide level2">
+<h2>Review of descriptive and inferential statistics</h2>
+<p><strong>Among participants in the NELS dataset:</strong> Is there a relationship between socioeconomic status (<code>SES</code>) and types of high school programs (<code>HSPROG</code>: rigorous academic (R), academic (A), some vocational(V), other (O))?</p>
+<p><br> <br> <br> <br></p>
+<p>Is the mean difference of <code>SES</code> between <strong>Academic</strong> and <strong>Vocational</strong> schools due to random chance? Or, can we generalize this difference to the population?</p>
+</section>
+<section id="anova-overview" class="slide level2">
+<h2>ANOVA: overview</h2>
+<p>(One-way) Analysis of Variance (ANOVA) is a generalization of the independent samples t-test. Instead of comparing <strong>two</strong> independent groups, we can compare <strong>more than two</strong> independent groups.</p>
+<p>Example: <strong>Among students in the United States:</strong> do students in different types of high school programs (<code>HSPROG</code>) have different socioeconomic status (<code>SES</code>), on average?</p>
+<blockquote>
+<p>Jamovi procedure: Analyses -&gt; ANOVA -&gt; One-way ANOVA -&gt; Put <code>SES</code> in the Dependent Variables box and <code>HSPROG</code> in the Grouping Variable box.</p>
+</blockquote>
+<blockquote>
+<p>Equal variance: Under Assumption Checks, check “Homogeneity test”; if Levene’s p-value is greater than 0.05, we assume equal variances; if it is less than 0.05, we do NOT assume equal variance. Change the test under “Variances” accordingly!</p>
+</blockquote>
+<blockquote>
+<p>Normality: Under Additional statistics, check “Descriptives table,” which shows the sample sizes for each group; it also shows the sample means for each group.</p>
+</blockquote>
+</section>
+<section id="assumptions" class="slide level2">
+<h2>Assumptions</h2>
+<ul>
+<li>Equal variance: does the population distribution of <code>SES</code> have the same level of spread (i.e., variance) across the four different high school programs (<code>HSPROG</code>)?</li>
+</ul>
+<blockquote>
+<p>In this case, since Levene’s p-value is 0.053 (greater than 0.05), we assume equal variances.</p>
+</blockquote>
+<ul>
+<li>Normality: does the population distribution of <code>SES</code> follow a normal distribution within each of the four high school programs (<code>HSPROG</code>)?</li>
+</ul>
+<blockquote>
+<p>Intuitively, SES might be right-skewed (can check using a Normality test); but if the sample sizes for EACH group are reasonably large, the ANOVA is robust to moderate deviations from normality. In this case, since the sample sizes are large enough (149, 279, 43, 29), normality is not an issue. (29 is below 30, but it is still reasonably close.)</p>
+</blockquote>
+</section>
+<section id="hypotheses-and-conclusion" class="slide level2">
+<h2>Hypotheses and conclusion</h2>
+<ul>
+<li>Hypothesis</li>
+</ul>
+<p><br> <br> <br> <br></p>
+<ul>
+<li>P-value and conclusion</li>
+</ul>
+<p><br> <br> <br> <br></p>
+<blockquote>
+<p>Note: ANOVA is a F test, which does not have one-sided or two-sided alternatives.</p>
+</blockquote>
+</section>
+<section id="effect-size-and-post-hoc-test" class="slide level2">
+<h2>Effect size and post hoc test</h2>
+<p>Since the result is statistically significant (i.e., small p-value) and we have concluded that there is <strong>some</strong> difference between the four types of high school programs, we ask the following two questions:</p>
+<p>1: <strong>Where</strong> is the difference? (i.e., the average SES is different between WHICH programs?)</p>
+<p><br> <br> <br></p>
+<p>2: <strong>How big</strong> is the difference? (i.e., Are the high school programs very different, or just slightly different, in terms of SES? Another way to ask: how much of the variation in SES can be explained by the type of high school program?)</p>
+<p><br> <br> <br></p>
+</section>
+<section id="post-hoc-test" class="slide level2">
+<h2>1. Post-Hoc Test</h2>
+<blockquote>
+<p>Jamovi procedure: under Post-Hoc Test: choose either Games-Howell or Tukey, depending on whether you assume equal variances or not.</p>
+</blockquote>
+<blockquote>
+<p>(Optional) Select “Flag significant comparisons.”</p>
+</blockquote>
+<blockquote>
+<p>(Optional but highly recommended) Select Descriptives Plots under Additional Statistics.</p>
+</blockquote>
+<details>
+<summary>
+show table
+</summary>
+<div id="tbl-tukey-post-hoc-ses" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tukey-post-hoc-ses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Tukey Post-Hoc Test - ses
+</figcaption>
+<div aria-describedby="tbl-tukey-post-hoc-ses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 19%">
+<col style="width: 20%">
+<col style="width: 10%">
+<col style="width: 18%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Rigorous Academic</th>
+<th style="text-align: right;">Academic</th>
+<th style="text-align: right;">Some Vocational</th>
+<th style="text-align: right;">Other</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Rigorous Academic</td>
+<td style="text-align: left;">Mean difference</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">3.19*</td>
+<td style="text-align: right;">1.53</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">p-value</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">.992</td>
+<td style="text-align: right;">.039</td>
+<td style="text-align: right;">.694</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Academic</td>
+<td style="text-align: left;">Mean difference</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">2.99*</td>
+<td style="text-align: right;">1.33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">p-value</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">.041</td>
+<td style="text-align: right;">.755</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Some Vocational</td>
+<td style="text-align: left;">Mean difference</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-1.66</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">p-value</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">.748</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: left;">Mean difference</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">p-value</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><em>Note.</em> * p &lt; .05, ** p &lt; .01, *** p &lt; .001</p>
+</details>
+</section>
+<section id="effect-size" class="slide level2">
+<h2>2. Effect size</h2>
+<p>Effect size is measured by eta-squared (<span class="math inline">\(\eta²\)</span>) or multiple R-squared (<span class="math inline">\(R²\)</span>), which are equivalent in the case of one-way ANOVA.</p>
+<p>To obtain this value:</p>
+<ul>
+<li><p>Option 1: under Analyses -&gt; ANOVA, select ANOVA rather than one-way ANOVA. Put <code>SES</code> as the dependent variable and <code>HSPROG</code> as the fixed factors, and check eta-squared (<span class="math inline">\(\eta²\)</span>) under Effect Size.</p></li>
+<li><p>Option 2: In <strong>Rj Editor</strong>, run the following code to obtain multiple R-squared.</p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>mymodel <span class="ot">&lt;-</span> <span class="fu">aov</span>(data<span class="sc">$</span>ses <span class="sc">~</span> data<span class="sc">$</span>hsprog)</span>
+<span id="cb1-2"><a href=""></a><span class="fu">summary.lm</span>(mymodel)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Interpretation:</p>
+<p><br></p>
+</section>
+<section id="effect-size-1" class="slide level2">
+<h2>2. Effect size</h2>
+<ul>
+<li><p>Comment: eta-squared (<span class="math inline">\(\eta²\)</span>) and multiple R-squared (<span class="math inline">\(R²\)</span>) rely on the equal variance assumption. If equal variances are violated, these values can be biased. There are alternative effect size measures (beyond the scope of this class).</p></li>
+<li><p>Intuitive example: in the article <a href="https://www.mdpi.com/2073-4425/15/12/1506">Effects of Gene-Lifestyle Interaction on Obesity Among Students</a>, a few significant factors influencing BMI were identified, but they differ in effect size: for example, genetics alone explained 8.3% of the variation in BMI, higher than all of the other significant factors. Frequency of ground coffee consumption explained 5.7% of the variation in BMI.</p></li>
+</ul>
+</section>
+<section id="exercise" class="slide level2 scrollable">
+<h2>Exercise</h2>
+<p>Using the <a href="../../../../dataset/NBAPlayers2024.csv">NBAPlayers2024</a> dataset, conduct a one-way ANOVA to determine whether mean field-goal percentage (<code>FGPct</code>) differs among players at the five positions (<code>Pos</code>: PG, SG, SF, PF, and C).</p>
+<ol type="a">
+<li><p>Evaluate the tenability of the normality assumption within each position group, or indicate why the assumption is not an issue for this analysis.</p></li>
+<li><p>Use Levene’s test to evaluate the tenability of the homogeneity of variance assumption.</p></li>
+<li><p>According to the ANOVA results, does mean field-goal percentage differ by position among the players included in this dataset?</p></li>
+<li><p>Report and interpret an appropriate measure of effect size, or indicate why it is inappropriate to do so.</p></li>
+<li><p>Conduct a post-hoc Tukey test and interpret the results, or indicate why it is inappropriate to do so.</p></li>
+</ol>
+<blockquote>
+<p>Comment: if you only care about NBA players in the 2024 NBA season, you don’t need to perform this analysis to obtain p-values, as you just need to describe the data (e.g., compare sample means across positions). This analysis is only relevant if you want to generalize beyond the 2024 season, and beyond the players in the dataset. In that case, the underlying assumption is that the players in the dataset are representative of the broader population of past and future NBA players.</p>
+</blockquote>
 
 </section>
     </div>
