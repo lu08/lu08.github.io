@@ -175,3 +175,20 @@ d) Report and interpret an appropriate measure of effect size, or indicate why i
 e) Conduct a post-hoc test and interpret the results, or indicate why it is inappropriate to do so.
 
 > Comment: if you only care about NBA players in the 2024 NBA season, you don't need to perform this analysis to obtain p-values, as you just need to describe the data (e.g., compare sample means across positions).  This analysis is only relevant if you want to generalize beyond the 2024 season, and beyond the players in the dataset.  In that case, the underlying assumption is that the players in the dataset are representative of the broader population of past and future NBA players.
+
+<details>
+<summary>Show solution</summary>
+
+a) The group sizes are C = 36, PF = 52, PG = 43, SG = 53, SF = 53.  Normality is not an issue.
+
+b) Levene's test indicates unequal variances, $p<.001$. 
+
+c) Because the variances are unequal, use Welch's one-way ANOVA.  Welch's test finds evidence that mean field-goal percentage differs by position, on average. $p<.001$.
+
+
+d) $\eta^2 = 0.421$.  42.1% of the variance in field-goal percentage can be explained by position.  This is a large effect size.
+
+e) Use Games-Howell comparisons. Centers have a higher mean FGPct than each of the other four positions ($p<.001$ for each comparison). Power forwards have a higher mean than PG ($p=.003$), SG ($p=.004$), and SF ($p=.015$). The PG, SG, and SF means do not differ significantly from one another.
+
+</details>
+

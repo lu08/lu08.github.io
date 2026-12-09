@@ -14,6 +14,22 @@ format:
 
     c.  Choose another beta prior that reflects a belief that the coin is biased and more likely to land heads. Re-do (a) and (b). You can simply put the distribution as the main title of each graph.
 
+    <details>
+    <summary>Show solution</summary>
+
+    a. Starting from $\text{Beta}(1,1)$:
+
+    - After the first tail: $\text{Beta}(1,2)$.
+    - After the second tail: $\text{Beta}(1,3)$.
+    - After the head: $\text{Beta}(2,3)$.
+    - After the final tail: $\text{Beta}(2,4)$.
+
+    b. Use `curve(dbeta(x,...))` to plot the prior and each posterior.
+
+    c. One reasonable choice is a $\text{Beta}(8,2)$ prior. Its mean is $8/(8+2)=0.8$, reflecting a prior belief that heads are more likely. The posterior sequence is $\text{Beta}(8,3)$, $\text{Beta}(8,4)$, $\text{Beta}(9,4)$, and $\text{Beta}(9,5)$.
+
+    </details>
+
 
 2. Suppose you want to estimate $p$, the probability of head of a possibly biased coin. You flip the coin 10 times and it comes up heads in 8 of the 10 flips.
 
@@ -22,6 +38,21 @@ format:
     b.  Now suppose the coin is a regular coin minted by the government and you have a strong prior belief that the coin is fair. Express this belief as a beta prior. What is the posterior distribution? Use R to plot both the prior and the posterior.
 
     c.  What is your predicted probability of landing heads for the 11th flip with the coin in (a)? What about with the coin in (b)? Briefly explain.
+
+    <details>
+    <summary>Show solution</summary>
+
+    a. A symmetric U-shaped prior represents a belief that the coin is likely to be strongly biased in one direction, without knowing which direction. For example, choose $p\sim\text{Beta}(0.5,0.5)$. After 8 heads and 2 tails, the posterior is $\text{Beta}(0.5+8,0.5+2)=\text{Beta}(8.5,2.5)$.
+
+    b. A concentrated symmetric prior represents a strong belief in a fair coin. For example, choose $p\sim\text{Beta}(100,100)$, whose mean is 0.5. After the data, the posterior is $\text{Beta}(108,102)$.
+
+
+    c. For a beta-binomial model, the predictive probability of heads on the next flip is the posterior mean:
+
+    - For (a): $8.5/(8.5+2.5)=8.5/11\approx0.773$.
+    - For (b): $108/(108+102)=108/210\approx0.514$.
+
+    </details>
 
 3. A researcher want to estimate, among the adult population in New Jersey, the percentage that will vote for a certain presidential candidate.
 
@@ -32,3 +63,20 @@ format:
     c.  The researcher then conducts her own survey in April and samples 50 students from Drew. Out of the sampled students, 42 indicate that they are willing to vote for the candidate. Update the posterior in (b) and calculate the new posterior mean. Use R to plot the updated posterior.
 
     d.  Discuss at least two reasons that the assumptions of the binomial model might be violated.
+
+    <details>
+    <summary>Show solution</summary>
+
+    a. One reasonable prior is $p\sim\text{Beta}(13,7)$. Its mean is $13/(13+7)=0.65$.
+
+    b. The posterior is $\text{Beta}(13+117,7+83)=\text{Beta}(130,90)$. Its mean is $130/(130+90)=0.5909$.
+
+
+    c. $\text{Beta}(130+42,90+8)=\text{Beta}(172,98)$, with mean $172/(172+98)=0.6370$, or about 63.7%.
+
+    d. Binomial assumptions (independent and constant probability) may be violated for several reasons:
+
+    - The April respondents are Drew students, not a random sample of NJ adults, so the sample may not represent the target population.
+    - Responses may not be independent if students share social networks or influence one another.
+
+    </details>

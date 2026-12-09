@@ -405,6 +405,18 @@ Table&nbsp;1: Tukey Post-Hoc Test - ses
 <blockquote>
 <p>Comment: if you only care about NBA players in the 2024 NBA season, you don’t need to perform this analysis to obtain p-values, as you just need to describe the data (e.g., compare sample means across positions). This analysis is only relevant if you want to generalize beyond the 2024 season, and beyond the players in the dataset. In that case, the underlying assumption is that the players in the dataset are representative of the broader population of past and future NBA players.</p>
 </blockquote>
+<details>
+<summary>
+Show solution
+</summary>
+<ol type="a">
+<li><p>The group sizes are C = 36, PF = 52, PG = 43, SG = 53, SF = 53. Normality is not an issue.</p></li>
+<li><p>Levene’s test indicates unequal variances, <span class="math inline">\(p&lt;.001\)</span>.</p></li>
+<li><p>Because the variances are unequal, use Welch’s one-way ANOVA. Welch’s test finds evidence that mean field-goal percentage differs by position, on average. <span class="math inline">\(p&lt;.001\)</span>.</p></li>
+<li><p><span class="math inline">\(\eta^2 = 0.421\)</span>. 42.1% of the variance in field-goal percentage can be explained by position. This is a large effect size.</p></li>
+<li><p>Use Games-Howell comparisons. Centers have a higher mean FGPct than each of the other four positions (<span class="math inline">\(p&lt;.001\)</span> for each comparison). Power forwards have a higher mean than PG (<span class="math inline">\(p=.003\)</span>), SG (<span class="math inline">\(p=.004\)</span>), and SF (<span class="math inline">\(p=.015\)</span>). The PG, SG, and SF means do not differ significantly from one another.</p></li>
+</ol>
+</details>
 
 </section>
     </div>

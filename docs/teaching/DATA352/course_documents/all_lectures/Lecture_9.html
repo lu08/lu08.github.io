@@ -201,7 +201,7 @@
 <li><p>recall: the mean of a beta distribution is <span class="math inline">\(\alpha /  (\alpha+\beta)\)</span>.</p></li>
 </ul>
 
-<img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-1-1.png" style="width:100.0%" class="r-stretch"></section>
+<img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-1-1.png" width="960" class="r-stretch"></section>
 <section id="likelihood-binomial" class="slide level2">
 <h2>(2) Likelihood: binomial</h2>
 <p>Recall, the number of head <span class="math inline">\(X\)</span> out of <span class="math inline">\(n\)</span> flips can be modeled by a <strong>binomial distribution</strong>.</p>
@@ -330,10 +330,234 @@ Show strong data
 <p>In more complicated scenarios, conjugate priors do not exist or are not sufficient.</p>
 <p>The posterior can be difficult to solve mathematically…and we turn to <strong>Markov chain Monte Carlo (MCMC)</strong> to approximate the posterior!</p>
 </section></section>
+<section>
 <section id="mcmc" class="title-slide slide level1 center">
 <h1>MCMC</h1>
 
 </section>
+<section id="introduction" class="slide level2">
+<h2>Introduction</h2>
+<p>In the NBA example, we observe 80 field goals out of 160 attempts and decide to use a <span class="math inline">\(beta(4.8,5.2)\)</span> prior. The goal is to make inference by using the <strong>posterior</strong> distribution.</p>
+<ul>
+<li>Option 1: derive the posterior distributions mathematically</li>
+<li>Option 2: make random draws from the posterior (i.e., a Monte Carlo method)</li>
+</ul>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4840343 0.5125324 0.4853561 0.4560239 0.4849300 0.4912398</code></pre>
+</div>
+
+</div>
+<img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-5-1.png" style="width:100.0%" class="r-stretch"><p>Q: the histogram of my random draws should look like a beta distribution. What are the parameters values of this beta distribution?</p>
+</section>
+<section id="algorithm" class="slide level2">
+<h2>Algorithm</h2>
+<ul>
+<li><p>Step 1: <strong>Initialize</strong> <span class="math inline">\(p^{(0)} \in (0,1)\)</span>;</p></li>
+<li><p>Step 2: <strong>Update</strong> from <span class="math inline">\(p^{(m)}\)</span> to <span class="math inline">\(p^{(m+1)}\)</span>:</p>
+<ul>
+<li><p>Propose <span class="math inline">\(p'\)</span> from Normal<span class="math inline">\((\text{mean}=p^{(m)}, \text{sd}=0.3)\)</span></p></li>
+<li><p>Accept <span class="math inline">\(p'\)</span> w.p. <span class="math inline">\(\min \left\lbrace 1,  acc.rate  \right\rbrace.\)</span></p></li>
+</ul></li>
+</ul>
+<p>Note: This algorithm is a simple case of the <strong>Metropolis-Hastings algorithm</strong> with a symmetric proposal.</p>
+<p><strong>Acceptance rate</strong> (<code>acc.rate</code>) intuition:</p>
+<ul>
+<li><p>It is a number calculated based on the proposal <span class="math inline">\(p'\)</span> and the current value <span class="math inline">\(p^{(m)}\)</span>.</p></li>
+<li><p>If the proposal <span class="math inline">\(p'\)</span> is good (relevant to the current <span class="math inline">\(p^{(m)}\)</span>), <code>acc.rate</code> would be large.</p>
+<ul>
+<li>e.g., if <code>acc.rate=3.4</code>, what is the acceptance probability?</li>
+<li>if we propose out of the sensible range (e.g., a “probability of 1.2”), <code>acc.rate</code> would be 0. What is the acceptance probability?</li>
+</ul></li>
+</ul>
+</section>
+<section id="acceptance-rate" class="slide level2">
+<h2>Acceptance rate</h2>
+<p><span class="math inline">\(acc.rate = \frac{\textit{dbeta}(p'; 4.8,5.2) \times \textit{dbinom}(80; size=160, p')}{\textit{dbeta}(p^{(m)}; 4.8,5.2) \times \textit{dbinom}(80; size=160, p^{(m)})}\)</span></p>
+<p>Example of bad proposal:</p>
+<ul>
+<li><span class="math inline">\(p' = 0.1\)</span>: <code>dbeta(0.1, 4.8, 5.2)</code> is small, and <code>dbinom(80, 160, 0.1)</code> is also small</li>
+<li><span class="math inline">\(p' = 1.2\)</span>: <code>dbeta(1.2, 4.8, 5.2)</code> would be 0</li>
+</ul>
+<p>Example of good proposal:</p>
+<ul>
+<li><span class="math inline">\(p' = 0.47\)</span>: <code>dbeta(0.47, 4.8, 5.2)</code> is large, and <code>dbinom(80, 160, 0.47)</code> is also large</li>
+</ul>
+</section>
+<section id="section" class="slide level2">
+<h2></h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-6-1.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-6-2.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-6-3.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="exercise" class="slide level2">
+<h2>Exercise</h2>
+<p>Download <a href="../code/L9_code.R">L9_code</a> and run the algorithm.</p>
+<ul>
+<li><p>Run the chain a few times with different starting values (recall: the starting value must be between 0 and 1);</p></li>
+<li><p>Try different proposal standard deviations: 0.05, 0.01, 1, etc.;</p></li>
+<li><p>Which proposals require a longer burn-in period? Which have higher acceptance rates?</p></li>
+</ul>
+<p>Comments:</p>
+<ul>
+<li><p>The starting value and the proposal do not affect the target distribution <em>in the long run</em> (only how long it takes to get there);</p></li>
+<li><p>In this case, the proposal standard deviation controls the <strong>jump size</strong>:</p>
+<ul>
+<li><p>proposals with a larger jump size can explore the parameter space faster (and converge faster);</p></li>
+<li><p>proposals with a smaller jump size can explore local regions better (and usually have higher acceptance rate).</p></li>
+<li><p>People try hard to find good proposals that achieve both (e.g.: adaptive proposals, likelihood-informed proposals, etc.).</p></li>
+</ul></li>
+</ul>
+</section>
+<section id="mcmc-1" class="slide level2">
+<h2>MCMC</h2>
+<p>MCMC refers to <span style="color: red;">Markov chain Monte Carlo</span>. It is a Monte Carlo method that relies on constructing Markov chains for simulating from the target distribution.</p>
+<p>What is a stochastic process?</p>
+<ul>
+<li><p><span class="math inline">\(X\)</span>: one random variable</p></li>
+<li><p><span class="math inline">\(\widetilde{X} = (X_1, X_2, \ldots, X_{10})\)</span>: multivariate analysis</p></li>
+<li><p><span class="math inline">\(\{X_1, X_2, \ldots\}\)</span>: discrete time stochastic process</p></li>
+<li><p><span class="math inline">\(\{X_t\}_{t\in[0,\infty]}\)</span>: continuous time stochastic process</p></li>
+</ul>
+<p>What is a Markov chain?</p>
+<ul>
+<li>A Markov chain is a discrete time stochastic process <span class="math inline">\(X_1, X_2, \ldots\)</span> with the <strong>Markov property</strong>: <span class="math inline">\([X_{n+1}|X_1, \ldots, X_n]  = [X_{n+1} | X_n ]\)</span> (“conditioning on the present, the future and the past are independet”).</li>
+</ul>
+</section>
+<section id="mcmc-2" class="slide level2">
+<h2>MCMC</h2>
+<p>How does Markov chain Monte Carlo (MCMC) work?</p>
+<ul>
+<li><p><em>Carefully</em> construct a Markov chain, such that, <em>in the long run</em>, draws from the chain “stabilize” and (approximately) follow the target distribution. <span class="math display">\[X_1, X_2, X_3, X_4, X_5, \ldots \ldots \ldots, X_B, X_{B+1}, X_{B+2}, \ldots\]</span></p></li>
+<li><p>We’ll discard <span class="math inline">\(X_1, \ldots, X_B\)</span> and keep <span class="math inline">\(X_{B+1}, X_{B+2}, \ldots\)</span> as random draws from the target distribution. <span class="math inline">\(B\)</span> is called the “<strong>burn-in</strong>” length.</p></li>
+</ul>
+</section>
+<section id="diagnostics" class="slide level2">
+<h2>Diagnostics</h2>
+<p><strong>Trace plot</strong> is an important visual tool for answering some of the questions.</p>
+
+<img data-src="pL9_p1_trace.png" style="width:100.0%" class="r-stretch"></section>
+<section id="diagnostics-1" class="slide level2">
+<h2>Diagnostics</h2>
+<ul>
+<li><p><strong>ACF (autocorrelation function) plot</strong> shows how much the random draws are correlated with each other (the correlation should be <span class="math inline">\(0\)</span> for a true random sample)</p></li>
+<li><p><strong>rejection rate</strong>: what percent of the proposed values are rejected</p></li>
+<li><p><strong>effective sample size</strong>: number of independent samples equivalent to the autocorrelated samples</p></li>
+</ul>
+<p>Try the following functions in the <strong>R package coda</strong>. What is the rejection rate and effective sample size for your choice of the proposal?</p>
+<pre><code>plot(mcmc(result))
+
+rejectionRate(mcmc(result))
+autocorr.plot(mcmc(result))
+effectiveSize(mcmc(result))
+
+summary(mcmc(result.keep))
+HPDinterval(mcmc(result.keep))</code></pre>
+</section></section>
+<section>
+<section id="estimating-two-parameters" class="title-slide slide level1 center">
+<h1>Estimating two parameters</h1>
+
+</section>
+<section id="estimating-two-parameters-1" class="slide level2">
+<h2>Estimating two parameters</h2>
+<p>Suppose we want to estimate <span class="math inline">\(p_1\)</span>, the probability that LeBron James will make a 2-point field goal, and <span class="math inline">\(p_2\)</span>, the probability that he will make a 3-point field goal. During the <a href="https://www.espn.com/nba/player/stats/_/id/1966/lebron-james">current NBA regular season</a>, he made 123 out of 239 (51.5%) 2-point field goals and 28 out of 73 (38.4%) 3-point field goals. We write down the Bayesian model as follows.</p>
+<p><span class="math display">\[\begin{align*}
+X_1 | p_1  &amp;\sim \textit{binomial}(n_1, p_1) \\
+X_2 | p_2  &amp;\sim \textit{binomial}(n_2, p_2) \\
+\left( \begin{array}{l}
+\textit{logit}(p_1) \\
+\textit{logit}(p_2) \end{array}\right) &amp; \sim \textit{MVN}
+\left( \begin{array}{l}
+\textit{logit}(0.48) \\
+\textit{logit}(0.35) \end{array},  \Sigma=
+\left( \begin{array}{ll}
+0.04 &amp; 0.042\\
+0.042 &amp; 0.09 \end{array}\right)\right)
+\end{align*}\]</span></p>
+<ul>
+<li><p><span class="math inline">\(X_1, n_1\)</span>: 2-point field goals made and attempted;</p></li>
+<li><p><span class="math inline">\(X_2, n_2\)</span>: 3-point field goals made and attempted;</p></li>
+<li><p>The logit function is given by <span class="math inline">\(\textit{logit}(p)=\log(\frac{p}{1-p})\)</span>;</p></li>
+<li><p>MVN stands for multivariate normal distribution with <span class="math inline">\(\Sigma\)</span> as its variance-covariance matrix, calculated using <span class="math inline">\(\textit{sd}=(0.2, 0.3)\)</span> and <span class="math inline">\(\textit{correlation}=0.7\)</span>.</p></li>
+</ul>
+</section>
+<section id="visualization-of-the-prior" class="slide level2">
+<h2>Visualization of the prior</h2>
+<p>The following two priors have the same mean of <span class="math inline">\((0.48, 0.35)\)</span>.</p>
+
+<img data-src="pL9_p2_prior.png" style="width:100.0%" class="r-stretch"></section>
+<section id="algorithm-1" class="slide level2">
+<h2>Algorithm</h2>
+<p>To draw from the posterior of <span class="math inline">\(\widetilde{p}=(p_1, p_2)\)</span>:</p>
+<ul>
+<li><p>Step 1: Initialize <span class="math inline">\(\widetilde{p}^{(0)} \in (0,1)\times(0,1)\)</span>;</p></li>
+<li><p>Step 2: Update from <span class="math inline">\(\widetilde{p}^{(m)}\)</span> to <span class="math inline">\(\widetilde{p}^{(m+1)}\)</span>:</p>
+<ul>
+<li><p>Propose <span class="math inline">\(\widetilde{p}'\)</span> from the multivariate normal prior (on the logit scale and transform back);</p></li>
+<li><p>Accept <span class="math inline">\(\widetilde{p}'\)</span> w.p. <span class="math inline">\(\min \left\lbrace 1, \frac{ \textit{pbinom}(651; size=1270, p'_1) \times \textit{pbinom}(149; size=396, p'_2)}{ \textit{pbinom}(651; size=1270, p_1^{(m)}) \times \textit{pbinom}(149; size=396, p_2^{(m)})} \right\rbrace.\)</span></p></li>
+</ul></li>
+</ul>
+<p>Note: This algorithm is a simple case of the <strong>Metropolis-Hastings algorithm</strong> with an independent proposal (i.e., the proposal does not depend on the current value).</p>
+</section>
+<section id="section-1" class="slide level2">
+<h2></h2>
+
+<img data-src="pL9_p3_trace.png" style="width:100.0%" class="r-stretch"></section>
+<section id="section-2" class="slide level2">
+<h2></h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-7-1.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-7-2.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-7-3.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="Lecture_9_files/figure-revealjs/unnamed-chunk-7-4.png" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

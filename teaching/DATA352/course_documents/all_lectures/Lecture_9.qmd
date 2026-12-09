@@ -82,6 +82,10 @@ Beta distribution is very commonly used for modeling $p \in (0,1)$:
 - recall: the mean of a beta distribution is $\alpha /  (\alpha+\beta)$.
 
 ```{r, echo=FALSE}
+library(MASS)
+library(ggplot2)
+library(coda)
+
 #| fig-width: 24
 #| fig-height: 3.5
 #| out-width: 100%
@@ -327,3 +331,410 @@ In more complicated scenarios, conjugate priors do not exist or are not sufficie
 The posterior can be difficult to solve mathematically...and we turn to **Markov chain Monte Carlo (MCMC)** to approximate the posterior!
 
 # MCMC
+
+## Introduction
+In the NBA example, we observe 80 field goals out of 160 attempts and decide to use a $beta(4.8,5.2)$ prior. The goal is to make inference by using the **posterior** distribution.
+
+- Option 1: derive the posterior distributions mathematically
+- Option 2: make random draws from the posterior (i.e., a Monte Carlo method)
+
+```{r,echo=F}
+#| out-width: 100%
+
+mydraw <- rbeta(1000, shape1=4.8+80, shape2=5.2+80)
+head(mydraw)
+hist(mydraw, nclass=50)
+```
+
+Q: the histogram of my random draws should look like a beta distribution. What are the parameters values of this beta distribution?
+
+
+## Algorithm
+
+- Step 1: **Initialize** $p^{(0)} \in (0,1)$;
+
+- Step 2: **Update** from $p^{(m)}$ to $p^{(m+1)}$:
+
+  - Propose $p'$ from Normal$(\text{mean}=p^{(m)}, \text{sd}=0.3)$
+
+  - Accept $p'$ w.p. $\min \left\lbrace 1,  acc.rate  \right\rbrace.$
+
+Note: This algorithm is a simple case of the **Metropolis-Hastings algorithm** with a symmetric proposal.
+
+**Acceptance rate** (`acc.rate`) intuition:
+
+- It is a number calculated based on the proposal $p'$ and the current value $p^{(m)}$.
+
+- If the proposal $p'$ is good (relevant to the current $p^{(m)}$), `acc.rate` would be large. 
+    - e.g., if `acc.rate=3.4`, what is the acceptance probability?
+    - if we propose out of the sensible range (e.g., a "probability of 1.2"), `acc.rate` would be 0. What is the acceptance probability?
+
+
+## Acceptance rate
+
+$acc.rate = \frac{\textit{dbeta}(p'; 4.8,5.2) \times \textit{dbinom}(80; size=160, p')}{\textit{dbeta}(p^{(m)}; 4.8,5.2) \times \textit{dbinom}(80; size=160, p^{(m)})}$
+
+Example of bad proposal:
+
+- $p' = 0.1$: `dbeta(0.1, 4.8, 5.2)` is small, and `dbinom(80, 160, 0.1)` is also small
+- $p' = 1.2$: `dbeta(1.2, 4.8, 5.2)` would be 0
+
+Example of good proposal:
+
+- $p' = 0.47$: `dbeta(0.47, 4.8, 5.2)` is large, and `dbinom(80, 160, 0.47)` is also large
+
+## 
+```{r,echo=F}
+#| fig-width: 6
+#| fig-height: 4
+#| out-width: 100%
+
+#----------------------------------------------------------------------#
+#  Beta-binomial model for estimating p = P(field goal)
+#----------------------------------------------------------------------#
+#### initialization and global constants
+NCHAIN=10000   #number of updates
+BURNIN=2000 #burn-in length
+
+result=rep(NA,NCHAIN)
+proposal.vector=rep(NA,NCHAIN)
+
+result[1]=0.1  #initial value of p
+prop.sd=0.1 #sd for normal proposal
+
+#data
+data.success=80  #number of successes
+data.trial=160 #number of trails
+
+#beta prior parameters
+prior.alpha=4.8  
+prior.beta=5.2
+
+#----------------------#
+#    run MCMC
+#----------------------#
+
+#### update
+for(m in 1:(NCHAIN-1)){
+  current=result[m]
+  proposal=rnorm(1,mean=current,sd=prop.sd)
+  proposal.vector[m+1]=proposal  #save the proposed values for plotting
+  
+  if(proposal>1 || proposal<0){
+    acc.rate=0
+  }else{
+    a=dbinom(x=data.success,size=data.trial,prob=proposal)*dbeta(proposal,shape1=prior.alpha,shape2=prior.beta) 
+    b=dbinom(x=data.success,size=data.trial,prob=current)*dbeta(current,shape1=prior.alpha,shape2=prior.beta)
+    acc.rate=min(1,a/b)
+  }
+  
+  if(runif(1)<acc.rate){
+    result[m+1]=proposal
+  }else{
+    result[m+1]=current
+  }
+}
+
+
+#----------------------#
+#    visualizing results
+#----------------------#
+
+# Trace plot for the first 20 updates
+plot(result[1:20],type='b',
+     main='first 20 MCMC updates',
+     xlab=NA,ylab=NA,
+     xaxt='n',yaxt='n',
+     ylim=c(-1,2),
+     col='darkblue',
+     pch=16)
+axis(2, at=seq(0,1,by=0.1),labels=seq(0,1,by=0.1),col.axis="black",las=2)
+points(proposal.vector[1:20],
+       type='b',
+       col='orange',
+       pch=1,
+       lty='dotted')
+legend("topleft",
+       col=c("darkblue","orange"),
+       lty=c('solid','dotted'),
+       pch=c(16,1),
+       legend=c("Current","Proposal"),
+       bty='n')
+
+
+# Trace plot
+plot(result,type='l',
+     main=paste(NCHAIN,'MCMC updates'),
+     ylim=c(0,1),
+     pch=16,
+     col='darkblue')
+
+
+# Histogram of posterior
+result.keep=result[(BURNIN+1):NCHAIN]
+hist(result.keep,main='Histogram after burn-in (red = true posterior)',
+     col='royalblue',probability = T,xlim=c(0,1),nclass=20,
+     xlab='chance of making a field goal')
+
+curve(dbeta(x,shape1=prior.alpha+data.success,
+            shape2=(prior.beta+data.trial-data.success)),
+      add=T,col='red',lwd=2)
+
+```
+
+
+## Exercise
+
+Download [L9_code](../code/L9_code.R) and run the algorithm.
+
+- Run the chain a few times with different starting values (recall: the starting value must be between 0 and 1);
+
+- Try different proposal standard deviations: 0.05, 0.01, 1, etc.;
+
+- Which proposals require a longer burn-in period? Which have higher acceptance rates?
+
+Comments:
+
+- The starting value and the proposal do not affect the target distribution *in the long run* (only how long it takes to get there);
+
+- In this case, the proposal standard deviation controls the **jump size**:
+
+  - proposals with a larger jump size can explore the parameter space faster (and converge faster);
+
+  - proposals with a smaller jump size can explore local regions better (and usually have higher acceptance rate).
+
+  - People try hard to find good proposals that achieve both (e.g.: adaptive proposals, likelihood-informed proposals, etc.).
+
+## MCMC
+
+MCMC refers to <span style="color: red;">Markov chain Monte Carlo</span>. It is a Monte Carlo method that relies on constructing Markov chains for simulating from the target distribution.
+
+What is a stochastic process?
+
+- $X$: one random variable
+
+- $\widetilde{X} = (X_1, X_2, \ldots, X_{10})$: multivariate analysis
+
+- $\{X_1, X_2, \ldots\}$: discrete time stochastic process
+
+- $\{X_t\}_{t\in[0,\infty]}$: continuous time stochastic process
+
+What is a Markov chain?
+
+- A Markov chain is a discrete time stochastic process $X_1, X_2, \ldots$ with the **Markov property**: $[X_{n+1}|X_1, \ldots, X_n]  = [X_{n+1} | X_n ]$ ("conditioning on the present, the future and the past are independet").
+
+## MCMC
+
+How does Markov chain Monte Carlo (MCMC) work?
+
+- *Carefully* construct a Markov chain, such that, *in the long run*, draws from the chain "stabilize" and (approximately) follow the target distribution. $$X_1, X_2, X_3, X_4, X_5, \ldots \ldots \ldots, X_B, X_{B+1}, X_{B+2}, \ldots$$
+
+- We'll discard $X_1, \ldots, X_B$ and keep $X_{B+1}, X_{B+2}, \ldots$ as random draws from the target distribution. $B$ is called the "**burn-in**" length.
+
+## Diagnostics
+
+**Trace plot** is an important visual tool for answering some of the questions.
+
+![](pL9_p1_trace.png){width="100%"}
+
+## Diagnostics
+
+- **ACF (autocorrelation function) plot** shows how much the random draws are correlated with each other (the correlation should be $0$ for a true random sample)
+
+- **rejection rate**: what percent of the proposed values are rejected
+
+- **effective sample size**: number of independent samples equivalent to the autocorrelated samples
+
+Try the following functions in the **R package coda**. What is the rejection rate and effective sample size for your choice of the proposal?
+
+    plot(mcmc(result))
+
+    rejectionRate(mcmc(result))
+    autocorr.plot(mcmc(result))
+    effectiveSize(mcmc(result))
+
+    summary(mcmc(result.keep))
+    HPDinterval(mcmc(result.keep))
+
+# Estimating two parameters
+
+## Estimating two parameters
+
+Suppose we want to estimate $p_1$, the probability that LeBron James will make a 2-point field goal, and $p_2$, the probability that he will make a 3-point field goal. During the [current NBA regular season](https://www.espn.com/nba/player/stats/_/id/1966/lebron-james), he made 123 out of 239 (51.5%) 2-point field goals and 28 out of 73 (38.4%) 3-point field goals. We write down the Bayesian model as follows.
+
+$$\begin{align*}
+X_1 | p_1  &\sim \textit{binomial}(n_1, p_1) \\
+X_2 | p_2  &\sim \textit{binomial}(n_2, p_2) \\
+\left( \begin{array}{l}
+\textit{logit}(p_1) \\
+\textit{logit}(p_2) \end{array}\right) & \sim \textit{MVN}
+\left( \begin{array}{l}
+\textit{logit}(0.48) \\
+\textit{logit}(0.35) \end{array},  \Sigma=
+\left( \begin{array}{ll}
+0.04 & 0.042\\
+0.042 & 0.09 \end{array}\right)\right)
+\end{align*}$$
+
+- $X_1, n_1$: 2-point field goals made and attempted;
+
+- $X_2, n_2$: 3-point field goals made and attempted;
+
+- The logit function is given by $\textit{logit}(p)=\log(\frac{p}{1-p})$;
+
+- MVN stands for multivariate normal distribution with $\Sigma$ as its variance-covariance matrix, calculated using $\textit{sd}=(0.2, 0.3)$ and $\textit{correlation}=0.7$.
+
+## Visualization of the prior
+
+The following two priors have the same mean of $(0.48, 0.35)$.
+
+![](pL9_p2_prior.png){width="100%"}
+
+## Algorithm
+
+To draw from the posterior of $\widetilde{p}=(p_1, p_2)$:
+
+- Step 1: Initialize $\widetilde{p}^{(0)} \in (0,1)\times(0,1)$;
+
+- Step 2: Update from $\widetilde{p}^{(m)}$ to $\widetilde{p}^{(m+1)}$:
+
+  - Propose $\widetilde{p}'$ from the multivariate normal prior (on the logit scale and transform back);
+
+  - Accept $\widetilde{p}'$ w.p. $\min \left\lbrace 1, \frac{ \textit{pbinom}(651; size=1270, p'_1) \times \textit{pbinom}(149; size=396, p'_2)}{ \textit{pbinom}(651; size=1270, p_1^{(m)}) \times \textit{pbinom}(149; size=396, p_2^{(m)})} \right\rbrace.$
+
+Note: This algorithm is a simple case of the **Metropolis-Hastings algorithm** with an independent proposal (i.e., the proposal does not depend on the current value).
+
+##
+![](pL9_p3_trace.png){width="100%"}
+
+
+
+## 
+```{r, echo=F}
+#| fig-width: 5
+#| fig-height: 4
+#| out-width: 100%
+
+#----------------------------------------------------------------------#
+#    MCMC for (p1,p2) in basketball example
+logit = function(x) log(x / (1 - x))
+inv_logit = function(x) exp(x) / (1 + exp(x))
+#----------------------------------------------------------------------#
+
+# prior
+p_mu=c(0.48,0.35)   
+std=c(0.2,0.3)
+correlation=0.7
+
+#----------------------#
+# data and constants
+#----------------------#
+
+p1n=123 # 2-point field goals made
+p1total=239 # 2-point field goals attempted
+p2n=28 # 3-point field goals made
+p2total=73 # 3-point field goals attempted
+
+NCHAIN=1000   #number of updates
+BURNIN=100  #burn in length
+
+
+#----------------------#
+# visualize prior
+#----------------------#
+bivn=mvrnorm(10000, 
+             mu=logit(p_mu),
+             Sigma=diag(std)%*%matrix(c(1, correlation, correlation,1),nrow=2) %*%diag(std) ) 
+simdata=data.frame(p1=inv_logit(bivn)[,1], p2=inv_logit(bivn)[,2])
+
+ggplot(data=simdata) +
+  stat_density2d(aes(x=p1,y=p2,fill=after_stat(density)),geom='tile',contour=F,n=100) +
+  labs(x = "chance of making 2-pointer",
+       y = "chance of making 3-pointer") +
+  scale_fill_gradient(low="aliceblue", high="blue")+
+  theme_minimal() +
+  ggtitle(paste0('std=(', paste(std,collapse=','),'); correlation=', correlation)) + 
+  xlim(0,1) +
+  ylim(0,1) +
+  geom_point(aes(x=p1n/p1total,y=p2n/p2total),col='black',pch=8,size=1) +
+  annotate(geom="text", x=p1n/p1total+0.1, y=p2n/p2total+0.1, label="observed performance",color="black",size=3)
+
+
+
+
+
+#----------------------#
+# run MCMC
+#----------------------#
+# initialize
+result=rbind(rep(NA,NCHAIN),rep(NA,NCHAIN))
+proposal.vector=rbind(rep(NA,NCHAIN),rep(NA,NCHAIN))
+result[,1]=c(logit(0.1),logit(0.1))  #initial value of the parameter
+
+# update
+for(m in 1:(NCHAIN-1)){
+  current=result[,m]
+  proposal=mvrnorm(1, mu=logit(p_mu),Sigma=diag(std)%*%matrix(c(1, correlation, correlation,1),nrow=2) %*%diag(std)) 
+  proposal.vector[,m+1]=proposal  #save the proposed values for plotting
+  
+  a=log(dbinom(x=p1n,size=p1total,prob=inv_logit(proposal[1]))) + 
+    log(dbinom(x=p2n,size=p2total,prob=inv_logit(proposal[2])))
+  b=log(dbinom(x=p1n,size=p1total,prob=inv_logit(current[1]))) + 
+    log(dbinom(x=p2n,size=p2total,prob=inv_logit(current[2])))
+  acc.rate=min(1,exp(a-b))
+  
+  if(runif(1)<acc.rate){
+    result[,m+1]=proposal
+  }else{
+    result[,m+1]=current
+  }
+}
+
+# result
+resultdf=data.frame(p1=inv_logit(result[1,]),
+                    p2=inv_logit(result[2,]),
+                    prop1=inv_logit(proposal.vector[1,]),
+                    prop2=inv_logit(proposal.vector[2,]))
+
+#----------------------#
+# 2D trace plots
+#----------------------#
+ggplot(resultdf)+
+  geom_line(aes(x=p1,y=p2),alpha=0.3,lwd=0.1)+
+  geom_point(aes(x=p1[1],y=p2[1]),color='red',size=2)+
+  ylim(0,1)+
+  xlim(0,1)+
+  theme_minimal() +
+  labs(x = "",
+       y = "") +
+  ggtitle('2D trace')
+
+
+#----------------------#
+# Posterior heatmap
+#----------------------#
+ggplot(data=resultdf) +
+  stat_density2d(aes(x=p1,y=p2,fill=..density..),geom='tile',contour=F,n=100) +
+  labs(x = "chance of making 2-pointer",
+       y = "chance of making 3-pointer") +
+  scale_fill_gradient(low="aliceblue", high="blue")+
+  theme_minimal() +
+  ggtitle('Posterior') + 
+  xlim(0,1) +
+  ylim(0,1) +
+  geom_point(aes(x=p1n/p1total,y=p2n/p2total),col='black',pch=8,size=1) +
+  annotate(geom="text", x=p1n/p1total+0.1, y=p2n/p2total+0.1, label="observed performance",color="black",size=3)
+
+
+
+#----------------------#
+# Plots and diagnostics using coda
+#----------------------#
+resultdf=data.frame(p1=inv_logit(result[1,]),
+                    p2=inv_logit(result[2,]))
+resultdf.keep=data.frame(p1=inv_logit(result[1,(BURNIN+1):NCHAIN]),
+                         p2=inv_logit(result[2,(BURNIN+1):NCHAIN]))
+
+
+plot(mcmc(resultdf))
+```

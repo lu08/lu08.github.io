@@ -279,20 +279,67 @@ window.Quarto = {
 <li><p>If you flip the coin once and get tail, what is the posterior for <span class="math inline">\(p\)</span>? If you flip again and get tail, what is the posterior? If you flip again and get head, what is the posterior? If you flip again and get tail, what is the posterior?</p></li>
 <li><p>Use R to plot the prior and each of the posteriors in (a). (You can do <strong>curve(dbeta(x,…))</strong>; if you want to have multiple graphs in the same plotting window, you can do something like <strong>par(mfrow=c(1,3))</strong> before you plot the graphs).</p></li>
 <li><p>Choose another beta prior that reflects a belief that the coin is biased and more likely to land heads. Re-do (a) and (b). You can simply put the distribution as the main title of each graph.</p></li>
-</ol></li>
+</ol>
+<details>
+<summary>
+<p>Show solution</p>
+</summary>
+<ol type="a">
+<li>Starting from <span class="math inline">\(\text{Beta}(1,1)\)</span>:</li>
+</ol>
+<ul>
+<li>After the first tail: <span class="math inline">\(\text{Beta}(1,2)\)</span>.</li>
+<li>After the second tail: <span class="math inline">\(\text{Beta}(1,3)\)</span>.</li>
+<li>After the head: <span class="math inline">\(\text{Beta}(2,3)\)</span>.</li>
+<li>After the final tail: <span class="math inline">\(\text{Beta}(2,4)\)</span>.</li>
+</ul>
+<ol start="2" type="a">
+<li><p>Use <code>curve(dbeta(x,...))</code> to plot the prior and each posterior.</p></li>
+<li><p>One reasonable choice is a <span class="math inline">\(\text{Beta}(8,2)\)</span> prior. Its mean is <span class="math inline">\(8/(8+2)=0.8\)</span>, reflecting a prior belief that heads are more likely. The posterior sequence is <span class="math inline">\(\text{Beta}(8,3)\)</span>, <span class="math inline">\(\text{Beta}(8,4)\)</span>, <span class="math inline">\(\text{Beta}(9,4)\)</span>, and <span class="math inline">\(\text{Beta}(9,5)\)</span>.</p></li>
+</ol>
+</details></li>
 <li><p>Suppose you want to estimate <span class="math inline">\(p\)</span>, the probability of head of a possibly biased coin. You flip the coin 10 times and it comes up heads in 8 of the 10 flips.</p>
 <ol type="a">
 <li><p>Suppose the coin is from a magic-trick store and you believe that it is strongly biased either usually to land heads or usually to land tails, but you don’t know which. Express this belief as a beta prior. What is the posterior distribution? Use R to plot both the prior and the posterior.</p></li>
 <li><p>Now suppose the coin is a regular coin minted by the government and you have a strong prior belief that the coin is fair. Express this belief as a beta prior. What is the posterior distribution? Use R to plot both the prior and the posterior.</p></li>
 <li><p>What is your predicted probability of landing heads for the 11th flip with the coin in (a)? What about with the coin in (b)? Briefly explain.</p></li>
-</ol></li>
+</ol>
+<details>
+<summary>
+<p>Show solution</p>
+</summary>
+<ol type="a">
+<li><p>A symmetric U-shaped prior represents a belief that the coin is likely to be strongly biased in one direction, without knowing which direction. For example, choose <span class="math inline">\(p\sim\text{Beta}(0.5,0.5)\)</span>. After 8 heads and 2 tails, the posterior is <span class="math inline">\(\text{Beta}(0.5+8,0.5+2)=\text{Beta}(8.5,2.5)\)</span>.</p></li>
+<li><p>A concentrated symmetric prior represents a strong belief in a fair coin. For example, choose <span class="math inline">\(p\sim\text{Beta}(100,100)\)</span>, whose mean is 0.5. After the data, the posterior is <span class="math inline">\(\text{Beta}(108,102)\)</span>.</p></li>
+<li><p>For a beta-binomial model, the predictive probability of heads on the next flip is the posterior mean:</p></li>
+</ol>
+<ul>
+<li>For (a): <span class="math inline">\(8.5/(8.5+2.5)=8.5/11\approx0.773\)</span>.</li>
+<li>For (b): <span class="math inline">\(108/(108+102)=108/210\approx0.514\)</span>.</li>
+</ul>
+</details></li>
 <li><p>A researcher want to estimate, among the adult population in New Jersey, the percentage that will vote for a certain presidential candidate.</p>
 <ol type="a">
 <li><p>The researcher believes that, on average, around 65% of adult in NJ are willing to vote for the presidential candidate. Choose a beta prior that reflects this belief. Use R to plot this prior.</p></li>
 <li><p>The researcher finds out that, according to a March survey, 117 out of 200 randomly sampled adults in NJ indicated willingness to vote for the candidate. Update the prior and calculate the posterior mean as an estimate of the percentage. Use R to plot the posterior.</p></li>
 <li><p>The researcher then conducts her own survey in April and samples 50 students from Drew. Out of the sampled students, 42 indicate that they are willing to vote for the candidate. Update the posterior in (b) and calculate the new posterior mean. Use R to plot the updated posterior.</p></li>
 <li><p>Discuss at least two reasons that the assumptions of the binomial model might be violated.</p></li>
-</ol></li>
+</ol>
+<details>
+<summary>
+<p>Show solution</p>
+</summary>
+<ol type="a">
+<li><p>One reasonable prior is <span class="math inline">\(p\sim\text{Beta}(13,7)\)</span>. Its mean is <span class="math inline">\(13/(13+7)=0.65\)</span>.</p></li>
+<li><p>The posterior is <span class="math inline">\(\text{Beta}(13+117,7+83)=\text{Beta}(130,90)\)</span>. Its mean is <span class="math inline">\(130/(130+90)=0.5909\)</span>.</p></li>
+<li><p><span class="math inline">\(\text{Beta}(130+42,90+8)=\text{Beta}(172,98)\)</span>, with mean <span class="math inline">\(172/(172+98)=0.6370\)</span>, or about 63.7%.</p></li>
+<li><p>Binomial assumptions (independent and constant probability) may be violated for several reasons:</p></li>
+</ol>
+<ul>
+<li>The April respondents are Drew students, not a random sample of NJ adults, so the sample may not represent the target population.</li>
+<li>Responses may not be independent if students share social networks or influence one another.</li>
+</ul>
+</details></li>
 </ol>
 
 
