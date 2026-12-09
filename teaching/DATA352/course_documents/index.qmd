@@ -52,3 +52,4 @@ You can find all course documents here as a reference page. Please refer to the 
 
 - [Exam 1 Review](exam_reviews/exam_1_review.qmd)
 - [Exam 2 Review](exam_reviews/exam_2_review.qmd)
+- [Exam 3 Review](exam_reviews/exam_3_review.qmd)

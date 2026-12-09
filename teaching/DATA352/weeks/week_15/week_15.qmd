@@ -15,4 +15,9 @@ We will finish [Lecture 9](/teaching/DATA352/course_documents/all_lectures/Lectu
 
 ## Homework
 
-None.
+None.  
+
+
+## Final Exam
+
+Please see the [**Exam 3 review**](../../course_documents/exam_reviews/exam_3_review.qmd).

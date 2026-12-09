@@ -1,0 +1,30 @@
+---
+title: "DATA 352/551: Exam 3 Review"
+format:
+  html:
+    toc: false
+---
+
+Exam 3 (Final Exam) is in person on **Wednesday, Dec. 16, from 7:30 to 10:30 p.m.** It covers Lectures 8 and 9, along with the corresponding Homework 8 and Homework 9. See the [course documents](../index.html).
+
+
+## List of topics
+
+This is a general guide to the topics we have covered. The exam might include material that is not listed here.
+
+1. Understand empirical p-values and the logic of a reference distribution: formulate the null and alternative hypotheses, identify a test statistic, simulate data under the null hypothesis, understand how a p-value is calculated, and draw a conclusion based on the p-value.
+
+2. Understand the small adjustment for a simulation-based p-value, $(B+1)/(N+1)$, where $B$ is the number of simulated statistics at least as extreme as the observed statistic and $N$ is the number of simulations.
+
+3. Understand the beta-binomial model: the binomial likelihood, beta prior, posterior distribution, and the conjugate update
+  $$p \mid X=x \sim \text{Beta}(\alpha+x,\;\beta+n-x).$$
+
+4. Apply the beta-binomial model to update the posterior distribution in applied examples.
+
+5. Know the basics of the beta and binomial distributions, including their ranges, means, and shapes for the beta distribution, as well as the assumptions of the binomial distribution.
+
+6. Understand the basic idea and ingredients of Bayesian inference: prior, posterior, likelihood, and updating.
+
+7. Understand the basic idea of MCMC: what it is, its purpose, and its basic algorithm steps, including proposal and acceptance rates.
+
+8. Know MCMC diagnostics and visualizations and how to use MCMC results, including trace plots, posterior histograms, rejection rates, effective sample size, posterior means, and HPD intervals.
