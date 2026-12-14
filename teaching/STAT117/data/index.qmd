@@ -65,6 +65,12 @@ These data are from *Statistics Using IBM SPSS (3rd edition)*, by S. Weinberg an
 
 - [NJ Restaurants.sav](../../../dataset/NJ%20Restaurants.sav){download="NJ Restaurants.sav"}
 
+- [PAseniors.sav](../../../dataset/PAseniors.sav){download="PAseniors.sav"}
+
+- [carseats.sav](../../../dataset/carseats.sav){download="carseats.sav"}
+
+
+
 ## CSV data
 
 - [AllCountries.csv](../../../dataset/AllCountries.csv){download="AllCountries.csv"}
