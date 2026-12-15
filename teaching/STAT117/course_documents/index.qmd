@@ -74,7 +74,7 @@ If a dataset is missing, or if you find a typo/error, please let me know.
 
 ## Final Exam
 
-- [Practice Final Exam](Final%202016%20fall%20-%20JMV.pdf) and [solution](Final%202016%20fall%20-%20JMV_solution.pdf). Note: this is a final exam from 2016 and some details in the solution may not reflect the current course material (especially regarding Jamovi vs SPSS).  Changes include:
+- [Practice Final Exam](Final%202016%20fall%20-%20JMV.pdf) and [solution](Final%202016%20fall%20solutions.pdf). Note: this is a final exam from 2016 and some details in the solution may not reflect the current course material (especially regarding Jamovi vs SPSS).  Changes include:
 
   - You do not need "excel calculator" or the z-score step for probability calculations relating to the normal distribution, as Jamovi allows you to use the R code `pnorm` (Q4).
   - You do not need to manually divide by 2 for one-sided t tests.
